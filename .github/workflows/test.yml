@@ -1,0 +1,30 @@
+name: Test formulae
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: Install and test on macOS
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Tap this checkout
+        run: |
+          set -eu
+          brew tap bankerneel/tap "$GITHUB_WORKSPACE"
+      - name: Install, test and uninstall cleancodeshit
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_FROM_API: "1"
+        run: |
+          set -eu
+          brew install --formula bankerneel/tap/cleancodeshit
+          brew test bankerneel/tap/cleancodeshit
+          cleancodeshit --version
+          brew uninstall cleancodeshit
