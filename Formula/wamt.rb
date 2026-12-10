@@ -1,8 +1,8 @@
 class Wamt < Formula
   desc "Local, read-only token observation layer for T3 Code, Claude Code and Codex"
   homepage "https://github.com/bankerneel/wamt"
-  url "https://github.com/bankerneel/wamt/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f5abbf3bd9f3ff4096bfcbfb98b90732370623017947eb49a470b4d79f22804e"
+  url "https://github.com/bankerneel/wamt/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "43aa77b36f332ed7d804722a08e5384699bc15a9ee3a12e49f7bb5c1c171509e"
   license "MIT"
 
   depends_on "rust" => :build
@@ -13,6 +13,6 @@ class Wamt < Formula
   end
 
   test do
-    assert_match "wamt 0.1.0", shell_output("#{bin}/wamt --version")
+    assert_match "wamt 0.1.1", shell_output("#{bin}/wamt --version")
   end
 end
