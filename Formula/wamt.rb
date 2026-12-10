@@ -5,6 +5,12 @@ class Wamt < Formula
   sha256 "43aa77b36f332ed7d804722a08e5384699bc15a9ee3a12e49f7bb5c1c171509e"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/bankerneel/wamt/releases/download/v0.1.1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "5f4499b3af7d8551424cb344ded8f70f5607e6e732cad4e62abb61bc3f0cf21a"
+  end
+
   depends_on "rust" => :build
 
   def install
