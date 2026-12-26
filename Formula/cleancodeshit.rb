@@ -7,6 +7,11 @@ class Cleancodeshit < Formula
   # The release workflow adds the bottle block to the tap copy of this
   # formula after the release is published. See README.md in this folder.
 
+  bottle do
+    root_url "https://github.com/bankerneel/cleancodeshit/releases/download/v1.5.0"
+    sha256 cellar: :any_skip_relocation, all: "8ea4bef61ec19f3865dbf31691418209d379176ec393fc038a07b0a1784b01d8"
+  end
+
   def install
     bin.install "cleancodeshit"
     bin.install_symlink "cleancodeshit" => "ccsh"
